@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Мини-Авито — продай или отдай</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="header">
+  <div class="logo" id="logo">📦 <span>Мини-Авито</span></div>
+  <div class="header-actions">
+    <button id="supportBtn" class="support-btn">💚 Поддержать</button>
+    <button id="addBtn" class="add-btn hidden">+ Разместить</button>
+    <button id="myBtn" class="ghost hidden">Мои вещи</button>
+    <button id="authBtn" class="auth-btn">Войти</button>
+  </div>
+</header>
+
+<main>
+  <section class="filters">
+    <input id="q" placeholder="Что ищем?" />
+    <input id="city" placeholder="Город" />
+    <select id="category">
+      <option value="">Все категории</option>
+      <option>Электроника</option>
+      <option>Одежда</option>
+      <option>Мебель</option>
+      <option>Книги</option>
+      <option>Спорт</option>
+      <option>Детское</option>
+      <option>Другое</option>
+    </select>
+    <label class="free-check"><input type="checkbox" id="freeOnly" /> Только бесплатно</label>
+    <button id="searchBtn">Найти</button>
+  </section>
+
+  <section id="listings" class="listings"></section>
+</main>
+
+<!-- Модалка авторизации -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-content">
+    <h2 id="authTitle">Вход</h2>
+    <input id="email" type="email" placeholder="Email" />
+    <input id="password" type="password" placeholder="Пароль" />
+    <input id="name" type="text" placeholder="Имя" class="reg-only hidden" />
+    <input id="phone" type="tel" placeholder="Телефон" class="reg-only hidden" />
+    <input id="cityInput" type="text" placeholder="Город" class="reg-only hidden" />
+    <button id="submitAuth">Войти</button>
+    <button id="toggleAuth" class="ghost">Нет аккаунта? Регистрация</button>
+    <button id="closeAuth" class="ghost">Отмена</button>
+  </div>
+</div>
+
+<!-- Модалка добавления -->
+<div id="addModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Новое объявление</h2>
+    <input id="lTitle" placeholder="Название" />
+    <textarea id="lDesc" placeholder="Описание" rows="3"></textarea>
+    <input id="lPrice" type="number" placeholder="Цена (₽), 0 = бесплатно" />
+    <label class="free-check"><input type="checkbox" id="lFree" /> Отдам бесплатно</label>
+    <select id="lCategory">
+      <option>Электроника</option><option>Одежда</option><option>Мебель</option>
+      <option>Книги</option><option>Спорт</option><option>Детское</option><option>Другое</option>
+    </select>
+    <input id="lCity" placeholder="Город" />
+    <input id="lPhone" placeholder="Телефон для связи" />
+    <input id="lImage" type="file" accept="image/*" />
+    <button id="submitListing">Опубликовать</button>
+    <button id="closeAdd" class="ghost">Отмена</button>
+  </div>
+</div>
+
+<!-- Модалка карточки -->
+<div id="viewModal" class="modal hidden">
+  <div class="modal-content view-content" id="viewContent"></div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>
